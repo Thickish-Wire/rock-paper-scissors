@@ -6,29 +6,25 @@ function getHumanChoice() {
     return user;
 }
 
-let humanAnswer = getHumanChoice();
-let lowCaseUser = humanAnswer.toLowerCase();
-
 function getComputerChoice() {
     const words = ["rock", "paper", "scissors"];
     const randomWord = words[Math.floor(Math.random() * words.length)];
     return randomWord;
 }
 
-let comptAnswer = getComputerChoice();
-
-function playRound(humanResult, comptResult) {
-    if(lowCaseUser == "paper" && comptAnswer == "rock" || lowCaseUser == "rock" && comptAnswer == "scissors" || lowCaseUser == "scissors" && comptAnswer == "paper") {
-        return "You are the Winner !"
+function playRound(humanChoice, computerChoice) {
+    if(humanChoice == computerChoice) {
+        return "it is a tie, Please Try again";
     }
-     if (lowCaseUser == comptAnswer) {
-        return "It's a tie!";
-    }
+    else if(humanChoice == "paper" && computerChoice == "rock" || 
+            humanChoice == "scissors" && computerChoice == "paper" ||
+            humanChoice == "rock" && computerChoice == "scissors") {
+                return "Congratulations 🥳, You Win" ;
+            }
     else {
-        return "The robot is the winner";
+        return "Sorry, you Lost 😢";
     }
 }
 
-console.log(comptAnswer)
-console.log(lowCaseUser)
-console.log(playRound());
+console.log(playRound(getHumanChoice().toLowerCase(),getComputerChoice()));
+
