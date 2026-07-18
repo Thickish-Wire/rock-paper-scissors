@@ -1,6 +1,3 @@
-let humanscore = 0;
-let computerScore = 0;
-
 function getHumanChoice() {
     let user = prompt("Enter the following: Rock, Paper, Scissors: ");
     return user;
@@ -14,17 +11,38 @@ function getComputerChoice() {
 
 function playRound(humanChoice, computerChoice) {
     if(humanChoice == computerChoice) {
-        return "it is a tie, Please Try again";
+        return "Tie";
     }
     else if(humanChoice == "paper" && computerChoice == "rock" || 
             humanChoice == "scissors" && computerChoice == "paper" ||
             humanChoice == "rock" && computerChoice == "scissors") {
-                return "Congratulations 🥳, You Win" ;
+                return "Human" ;
             }
     else {
-        return "Sorry, you Lost 😢";
+        return "Robot";
     }
 }
 
-console.log(playRound(getHumanChoice().toLowerCase(),getComputerChoice()));
+function playgame() {
+    let humanscore = 0;
+    let computerScore = 0;
+    
+    for(let i = 0; i < 5; i++){
+        let tally = playRound(getHumanChoice().toLowerCase(),getComputerChoice());
+        if(tally == "Human") {
+            humanscore += 1;
+        } else if(tally == "Robot"){
+            computerScore += 1;
+        }
+    }
 
+    if(humanscore > computerScore) {
+        return "Congratulations, You are the winner 🎉";
+    } else if (humanscore < computerScore) {
+        return "The robot won this time 😢";
+    } else {
+        return "It was a Tie 🤝";
+    }
+} 
+
+console.log(playgame());
