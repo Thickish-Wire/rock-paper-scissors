@@ -30,9 +30,13 @@ function playgame() {
     for(let i = 0; i < 5; i++){
         let tally = playRound(getHumanChoice().toLowerCase(),getComputerChoice());
         if(tally == "Human") {
+            console.log("you won this round")
             humanscore += 1;
         } else if(tally == "Robot"){
+            console.log("The robot won this round ")
             computerScore += 1;
+        } else {
+            console.log("This round was a tie")
         }
     }
 
