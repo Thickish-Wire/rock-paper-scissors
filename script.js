@@ -22,12 +22,11 @@ function playRound(humanChoice, computerChoice) {
         return "Robot";
     }
 }
-
 function playgame() {
     let humanscore = 0;
     let computerScore = 0;
     
-    for(let i = 0; i < 5; i++){
+    /*for(let i = 0; i < 5; i++){
         let tally = playRound(getHumanChoice().toLowerCase(),getComputerChoice());
         if(tally == "Human") {
             console.log("you won this round")
@@ -38,7 +37,7 @@ function playgame() {
         } else {
             console.log("This round was a tie")
         }
-    }
+    }*/
 
     if(humanscore > computerScore) {
         return "Congratulations, You are the winner 🎉";
@@ -49,4 +48,8 @@ function playgame() {
     }
 } 
 
-console.log(playgame());
+const btns = document.querySelectorAll("button");
+btn.addEventListener("click", playRound(humanChoice, computerChoice)) {
+    console.log(playgame());
+}
+
